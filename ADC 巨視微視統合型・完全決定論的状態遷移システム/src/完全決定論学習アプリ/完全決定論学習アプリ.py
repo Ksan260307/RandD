@@ -1,6 +1,7 @@
 # coding: utf-8
 import http.server
 import json
+import os
 import threading
 import sys
 import unittest
@@ -517,7 +518,7 @@ def start_server(port=8000):
     return server
 
 if __name__ == "__main__":
-    PORT = 8000
+    PORT = int(os.environ.get("PORT", 8000))
     try:
         server = start_server(PORT)
     except OSError:

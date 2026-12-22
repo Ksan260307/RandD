@@ -20,6 +20,7 @@
 
 import json
 import math
+import os
 import time
 import re
 import threading
@@ -775,7 +776,7 @@ class AdaptiveRAGRequestHandler(BaseHTTPRequestHandler):
 
     def log_message(self, format, *args): pass
 
-def run_server(port=8000):
+def run_server(port=int(os.environ.get("PORT", 8000))):
     server_address = ('', port)
     httpd = HTTPServer(server_address, AdaptiveRAGRequestHandler)
     

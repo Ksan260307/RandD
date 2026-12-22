@@ -426,7 +426,7 @@ class FileServerConsole(cmd.Cmd):
         super().__init__()
         self.httpd = None
         self.server_thread = None
-        self.port = 8080
+        self.port = int(os.environ.get("PORT", 8080))
 
     def do_start(self, arg):
         """start [port] : ファイルサーバーと状態遷移エンジンを起動します"""

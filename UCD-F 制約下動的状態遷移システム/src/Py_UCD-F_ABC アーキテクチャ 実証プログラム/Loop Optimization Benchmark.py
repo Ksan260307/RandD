@@ -1,3 +1,4 @@
+import os
 import time
 import json
 import threading
@@ -6,7 +7,7 @@ import urllib.parse
 import numpy as np
 from http.server import SimpleHTTPRequestHandler, HTTPServer
 
-PORT = 8080
+PORT = int(os.environ.get("PORT", 8080))
 DATA_SIZE = 1_000_000
 
 # ==========================================

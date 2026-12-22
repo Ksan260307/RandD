@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import time
 import json
@@ -195,7 +196,7 @@ class BenchmarkHandler(BaseHTTPRequestHandler):
 # メイン実行ブロック
 # ---------------------------------------------------------
 def main():
-    port = 8000
+    port = int(os.environ.get("PORT", 8000))
     server_address = ('', port)
     httpd = HTTPServer(server_address, BenchmarkHandler)
     

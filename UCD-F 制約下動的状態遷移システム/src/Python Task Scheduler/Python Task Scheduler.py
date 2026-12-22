@@ -966,9 +966,10 @@ def get_history_api(task_id):
         return jsonify(t.get("run_history", []) if t else [])
 
 if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
     print("="*50)
     print(" PyTask Scheduler 起動中...")
-    print(" ブラウザで http://127.0.0.1:5000 にアクセスしてください")
+    print(f" ブラウザで http://127.0.0.1:{port} にアクセスしてください")
     print(" (停止するには Ctrl+C を押してください)")
     print("="*50)
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    app.run(host="127.0.0.1", port=port, debug=False)

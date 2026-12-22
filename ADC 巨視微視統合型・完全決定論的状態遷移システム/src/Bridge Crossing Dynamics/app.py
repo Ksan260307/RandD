@@ -18,6 +18,7 @@ import socketserver
 import json
 import threading
 import unittest
+import os
 import sys
 import time
 
@@ -349,7 +350,7 @@ class SimpleGameHandler(http.server.BaseHTTPRequestHandler):
         pass
 
 
-def start_server(port=8000):
+def start_server(port=int(os.environ.get("PORT", 8000))):
     """サーバーを別スレッドで起動するための関数"""
     handler = SimpleGameHandler
     # アドレス再利用を設定し、再起動時のエラーを防ぐ

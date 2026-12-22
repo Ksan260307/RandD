@@ -867,4 +867,4 @@ if __name__ == '__main__':
         print(f"❌ {len(result.failures) + len(result.errors)} out of {result.testsRun} tests failed.")
         sys.exit(1)
     print("==================================================")
-    app.run(port=8080, debug=False)
+    app.run(port=int(os.environ.get("PORT", 8080)), debug=False)

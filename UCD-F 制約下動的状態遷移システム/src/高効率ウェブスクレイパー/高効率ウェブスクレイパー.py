@@ -1,3 +1,4 @@
+import os
 import urllib.request
 import urllib.error
 import re
@@ -552,7 +553,7 @@ class ThreadedHTTPServer(socketserver.ThreadingMixIn, HTTPServer):
     allow_reuse_address = True
 
 def main():
-    PORT = 8000
+    PORT = int(os.environ.get("PORT", 8000))
     server = ThreadedHTTPServer(('localhost', PORT), ScraperAPIHandler)
     print("=====================================")
     print(" 高効率ウェブスクレイパー UI版 起動")

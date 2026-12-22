@@ -643,12 +643,14 @@ def api_replace():
     return jsonify({"results": results})
 
 
+PORT = int(os.environ.get("PORT", 5000))
+
 def open_browser():
-    webbrowser.open_new('http://127.0.0.1:5000/')
+    webbrowser.open_new(f'http://127.0.0.1:{PORT}/')
 
 if __name__ == "__main__":
     print("🚀 FastGrep Web Server を起動しています...")
-    print("🌐 ブラウザが自動的に開きます (http://127.0.0.1:5000/)")
+    print(f"🌐 ブラウザが自動的に開きます (http://127.0.0.1:{PORT}/)")
     # サーバー起動から少し遅延させてブラウザを開く
     threading.Timer(1.25, open_browser).start()
-    app.run(host='127.0.0.1', port=5000, debug=False)
+    app.run(host='127.0.0.1', port=PORT, debug=False)
